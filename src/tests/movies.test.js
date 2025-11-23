@@ -10,7 +10,7 @@ describe('Movies API', () => {
 	test('GET /api/movies debe responder 200 y un arreglo', async () => {
 		const res = await request(app).get('/api/movies').expect(200);
 
-		console.log('🟦 GET /api/movies →', res.body);
+		console.log('GET /api/movies →', res.body);
 
 		expect(Array.isArray(res.body)).toBe(true);
 	});
@@ -28,7 +28,7 @@ describe('Movies API', () => {
 			.send(payload)
 			.expect(201);
 
-		console.log('🟩 POST /api/movies →', res.body);
+		console.log('POST /api/movies →', res.body);
 
 		expect(res.body.name).toBe(payload.name);
 	});
@@ -46,7 +46,7 @@ describe('Movies API', () => {
 			.send(update)
 			.expect(200);
 
-		console.log(`🟨 PUT /api/movies/${movie.id} →`, res.body);
+		console.log(`PUT /api/movies/${movie.id} →`, res.body);
 
 		expect(res.body.name).toBe(update.name);
 	});
@@ -58,12 +58,12 @@ describe('Movies API', () => {
 			.delete(`/api/movies/${movie.id}`)
 			.expect(200);
 
-		console.log(`🟥 DELETE /api/movies/${movie.id} →`, res.body);
+		console.log(`DELETE /api/movies/${movie.id} →`, res.body);
 
 		expect(res.body.message).toBe('Película eliminada');
 	});
 
-	// ---- Relaciones M:N ----
+	// Relaciones
 
 	test('POST /api/movies/:id/genres debe asignar géneros', async () => {
 		const movie = await Movie.create({ name: 'Interstellar' });
@@ -75,7 +75,7 @@ describe('Movies API', () => {
 			.send({ genreIds: [g1.id, g2.id] })
 			.expect(200);
 
-		console.log(`🟪 POST /api/movies/${movie.id}/genres →`, res.body);
+		console.log(`POST /api/movies/${movie.id}/genres →`, res.body);
 
 		expect(res.body.length).toBe(2);
 	});
@@ -98,7 +98,7 @@ describe('Movies API', () => {
 			.send({ actorIds: [a1.id, a2.id] })
 			.expect(200);
 
-		console.log(`🟫 POST /api/movies/${movie.id}/actors →`, res.body);
+		console.log(`POST /api/movies/${movie.id}/actors →`, res.body);
 
 		expect(res.body.length).toBe(2);
 	});
@@ -116,7 +116,7 @@ describe('Movies API', () => {
 			.send({ directorIds: [d1.id] })
 			.expect(200);
 
-		console.log(`⬛ POST /api/movies/${movie.id}/directors →`, res.body);
+		console.log(`POST /api/movies/${movie.id}/directors →`, res.body);
 
 		expect(res.body.length).toBe(1);
 	});

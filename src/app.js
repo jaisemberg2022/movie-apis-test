@@ -16,7 +16,7 @@ app.get('/home', (_req, res) => {
 
 app.use('/api', routes);
 
-// Manejo centralizado de errores (último middleware)
+//control de errores
 
 app.use(errorHandler);
 

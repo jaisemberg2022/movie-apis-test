@@ -10,7 +10,7 @@ describe('Directors API', () => {
 	test('GET /api/directors debe responder 200 y un arreglo', async () => {
 		const res = await request(app).get('/api/directors').expect(200);
 
-		console.log('🟦 GET /api/directors →', res.body);
+		console.log('GET /api/directors →', res.body);
 
 		expect(Array.isArray(res.body)).toBe(true);
 	});
@@ -29,7 +29,7 @@ describe('Directors API', () => {
 			.send(payload)
 			.expect(201);
 
-		console.log('🟩 POST /api/directors →', res.body);
+		console.log('POST /api/directors →', res.body);
 
 		expect(res.body.id).toBeDefined();
 		expect(res.body.first_name).toBe(payload.first_name);
@@ -58,7 +58,7 @@ describe('Directors API', () => {
 			.send(update)
 			.expect(200);
 
-		console.log(`🟨 PUT /api/directors/${director.id} →`, res.body);
+		console.log(`PUT /api/directors/${director.id} →`, res.body);
 
 		expect(res.body.first_name).toBe(update.first_name);
 	});
@@ -76,7 +76,7 @@ describe('Directors API', () => {
 			.delete(`/api/directors/${director.id}`)
 			.expect(200);
 
-		console.log(`🟥 DELETE /api/directors/${director.id} →`, res.body);
+		console.log(`DELETE /api/directors/${director.id} →`, res.body);
 
 		expect(res.body.message).toBe('Director eliminado');
 

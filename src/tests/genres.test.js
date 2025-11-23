@@ -10,7 +10,7 @@ describe('Genres API', () => {
 	test('GET /api/genres debe responder 200 y un arreglo', async () => {
 		const res = await request(app).get('/api/genres').expect(200);
 
-		console.log('🟦 GET /api/genres →', res.body);
+		console.log('GET /api/genres →', res.body);
 
 		expect(Array.isArray(res.body)).toBe(true);
 	});
@@ -23,7 +23,7 @@ describe('Genres API', () => {
 			.send(payload)
 			.expect(201);
 
-		console.log('🟩 POST /api/genres →', res.body);
+		console.log('POST /api/genres →', res.body);
 
 		expect(res.body.id).toBeDefined();
 		expect(res.body.name).toBe(payload.name);
@@ -37,7 +37,7 @@ describe('Genres API', () => {
 			.send({ name: 'Drama Updated' })
 			.expect(200);
 
-		console.log(`🟨 PUT /api/genres/${genre.id} →`, res.body);
+		console.log(`PUT /api/genres/${genre.id} →`, res.body);
 
 		expect(res.body.name).toBe('Drama Updated');
 	});
@@ -49,7 +49,7 @@ describe('Genres API', () => {
 			.delete(`/api/genres/${genre.id}`)
 			.expect(200);
 
-		console.log(`🟥 DELETE /api/genres/${genre.id} →`, res.body);
+		console.log(`DELETE /api/genres/${genre.id} →`, res.body);
 
 		expect(res.body.message).toBe('Genero eliminado');
 

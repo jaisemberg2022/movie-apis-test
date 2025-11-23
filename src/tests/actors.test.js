@@ -10,7 +10,7 @@ describe('Actors API', () => {
 	test('GET /api/actors debe responder 200 y un arreglo', async () => {
 		const res = await request(app).get('/api/actors').expect(200);
 
-		console.log('🟦 GET /api/actors →', res.body);
+		console.log('GET /api/actors →', res.body);
 
 		expect(Array.isArray(res.body)).toBe(true);
 	});
@@ -84,7 +84,7 @@ describe('Actors API', () => {
 			.delete(`/api/actors/${actor.id}`)
 			.expect(200);
 
-		console.log(`🟥 DELETE /api/actors/${actor.id} →`, res.body);
+		console.log(`DELETE /api/actors/${actor.id} →`, res.body);
 
 		expect(res.body.message).toBe('Actor eliminado');
 		expect(res.body.id).toBe(actor.id);

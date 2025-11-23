@@ -6,8 +6,6 @@ package-lock.json
 
 # Entorno / secretos
 .env
-.env.local
-.env.*.local
 
 # Logs
 logs/
@@ -17,23 +15,5 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Compilados / builds (si aplicas)
-dist/
-build/
-coverage/
-.cache/
-.tmp/
-
-# SO / editores
-.DS_Store
-Thumbs.db
+# editores
 .vscode/
-.idea/
-
-# Test snapshots (si usas jest)
-**/__snapshots__/
-
-# Sequelize (si generas seeds/migrations compiladas)
-.sequelize/
-
-vercel.json
